@@ -1,6 +1,44 @@
 import { Role, UserData } from './data/mockUsers';
 
 export const REGISTERED_ACCOUNTS: Record<string, { password: string; user: UserData; redirectPath: string }> = {
+  // 1. حساب التلميذ المدرسي (طور ثانوي / متوسط - K-12 Pupil)
+  'pupil@masari.com': {
+    password: 'pupil123',
+    redirectPath: '/pupil/dashboard',
+    user: {
+      id: 'usr_pupil_01',
+      name: 'أحمد بوعلام',
+      email: 'pupil@masari.com',
+      role: 'PUPIL',
+      title: 'تلميذ طور ثانوي',
+      status: 'ACTIVE',
+      joinDate: '2023-09-01',
+      school: 'ثانوية الرياضيات الوطنية بالقبة',
+      gradeOrLevel: '3 ثانوي - شعبة علوم تجريبية',
+      userCategory: 'PUPIL',
+      avatar: '🎒',
+    },
+  },
+  // مسار بديل للتلميذ
+  'ahmed@student.com': {
+    password: 'pupil123',
+    redirectPath: '/pupil/dashboard',
+    user: {
+      id: 'usr_pupil_01',
+      name: 'أحمد بوعلام',
+      email: 'ahmed@student.com',
+      role: 'PUPIL',
+      title: 'تلميذ طور ثانوي',
+      status: 'ACTIVE',
+      joinDate: '2023-09-01',
+      school: 'ثانوية الرياضيات الوطنية بالقبة',
+      gradeOrLevel: '3 ثانوي - شعبة علوم تجريبية',
+      userCategory: 'PUPIL',
+      avatar: '🎒',
+    },
+  },
+
+  // 2. حساب الطالبة الجامعية (التعليم العالي / مذكرات التخرج والبحث العلمي - الصورة 1)
   'student@masari.com': {
     password: 'student123',
     redirectPath: '/dashboard',
@@ -8,14 +46,18 @@ export const REGISTERED_ACCOUNTS: Record<string, { password: string; user: UserD
       id: 'usr_student_01',
       name: 'مرحبا بك',
       email: 'student@masari.com',
-      role: 'STUDENT',
-      title: 'طالبة',
+      role: 'UNIVERSITY_STUDENT',
+      title: 'طالبة جامعية (مذكرات وبحوث)',
       status: 'ACTIVE',
       joinDate: '2024-09-01',
-      school: 'ثانوية الرياضيات بالقبة',
+      school: 'جامعة الجزائر 2 - كلية العلوم الاجتماعية',
+      gradeOrLevel: 'ماستر 2 - علم النفس والبحث العلمي',
+      userCategory: 'UNIVERSITY_STUDENT',
       avatar: '👧',
     },
   },
+
+  // 3. حساب الأخصائي النفسي في القطاع الخاص (الصورة 2)
   'specialist@masari.com': {
     password: 'specialist123',
     redirectPath: '/specialist/dashboard',
@@ -27,9 +69,12 @@ export const REGISTERED_ACCOUNTS: Record<string, { password: string; user: UserD
       title: 'أخصائية نفسية خاصة',
       status: 'ACTIVE',
       joinDate: '2023-01-15',
+      userCategory: 'PROFESSIONAL',
       avatar: '🧕',
     },
   },
+
+  // 4. حساب مستشار التوجيه والصحة المدرسية (الصورة 3)
   'counselor@masari.com': {
     password: 'counselor123',
     redirectPath: '/counselor/dashboard',
@@ -41,9 +86,13 @@ export const REGISTERED_ACCOUNTS: Record<string, { password: string; user: UserD
       title: 'أخصائية نفسية صحة مدرسية',
       status: 'ACTIVE',
       joinDate: '2022-09-01',
+      school: 'ثانوية الرياضيات الوطنية بالقبة',
+      userCategory: 'COUNSELOR',
       avatar: '🧕',
     },
   },
+
+  // 5. حساب مدير النظام المركزي (Admin)
   'admin@masari.com': {
     password: 'admin123',
     redirectPath: '/admin',
@@ -55,6 +104,7 @@ export const REGISTERED_ACCOUNTS: Record<string, { password: string; user: UserD
       title: 'الإدارة العامة للمنصة',
       status: 'ACTIVE',
       joinDate: '2022-01-01',
+      userCategory: 'ADMIN',
       avatar: '👨‍💼',
     },
   },

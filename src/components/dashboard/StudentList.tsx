@@ -1,99 +1,273 @@
 "use client";
 
-import React from 'react';
-import { Search, Filter, MoreHorizontal, User, CheckCircle2, Clock, ArrowLeft } from 'lucide-react';
+import React, { useState } from 'react';
+import { Search, Filter, MoreHorizontal, User, CheckCircle2, Clock, ArrowLeft, School, GraduationCap } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const students = [
-  { id: 1, name: "أحمد بوعلام", email: "ahmed@student.com", grade: "3ث - علمي", status: "مكتمل", topInterest: "بحثي (I)", lastActive: "منذ ساعتين" },
-  { id: 2, name: "سارة بن علي", email: "sara@student.com", grade: "2ث - أدبي", status: "مكتمل", topInterest: "اجتماعي (S)", lastActive: "منذ 3 ساعات" },
-  { id: 3, name: "الياس منصوري", email: "khalid@student.com", grade: "3ث - علمي", status: "قيد التنفيذ", topInterest: "--", lastActive: "منذ 5 ساعات" },
-  { id: 4, name: "نريمان قاسمي", email: "noura@student.com", grade: "1ث", status: "مكتمل", topInterest: "فني (A)", lastActive: "أمس" },
-  { id: 5, name: "يانيس بوزيد", email: "fahad@student.com", grade: "2ث - علمي", status: "لم يبدأ", topInterest: "--", lastActive: "منذ يومين" },
+type CategoryFilter = 'ALL' | 'PUPIL' | 'UNIVERSITY';
+
+interface Beneficiary {
+  id: number;
+  name: string;
+  email: string;
+  category: 'PUPIL' | 'UNIVERSITY';
+  categoryLabel: string;
+  institution: string;
+  gradeOrLevel: string;
+  status: string;
+  topInterest: string;
+  lastActive: string;
+  avatar: string;
+}
+
+const beneficiaries: Beneficiary[] = [
+  // 🎒 تلاميذ المدارس
+  {
+    id: 1,
+    name: "أحمد بوعلام",
+    email: "ahmed@student.com",
+    category: "PUPIL",
+    categoryLabel: "تلميذ ثانوي",
+    institution: "ثانوية الرياضيات بالقبة",
+    gradeOrLevel: "3ث - علوم تجريبية",
+    status: "مكتمل",
+    topInterest: "بحثي (I) وواقعي (R)",
+    lastActive: "منذ ساعتين",
+    avatar: "🎒",
+  },
+  {
+    id: 2,
+    name: "سارة بن علي",
+    email: "sara@student.com",
+    category: "PUPIL",
+    categoryLabel: "تلميذة ثانوية",
+    institution: "ثانوية الأمير عبد القادر",
+    gradeOrLevel: "2ث - لغات أجنبية",
+    status: "مكتمل",
+    topInterest: "اجتماعي (S) وفني (A)",
+    lastActive: "منذ 3 ساعات",
+    avatar: "🎒",
+  },
+  {
+    id: 3,
+    name: "الياس منصوري",
+    email: "elias@student.com",
+    category: "PUPIL",
+    categoryLabel: "تلميذ ثانوي",
+    institution: "ثانوية العقيد لطفي",
+    gradeOrLevel: "1ث - جذع مشترك علوم",
+    status: "قيد التنفيذ",
+    topInterest: "تقني (R)",
+    lastActive: "منذ 5 ساعات",
+    avatar: "🎒",
+  },
+
+  // 🎓 طلبة الجامعة والباحثين
+  {
+    id: 4,
+    name: "مروة قادري",
+    email: "student@masari.com",
+    category: "UNIVERSITY",
+    categoryLabel: "طالبة جامعية",
+    institution: "جامعة الجزائر 2 - كلية العلوم الاجتماعية",
+    gradeOrLevel: "ماستر 2 - علم النفس العيادي",
+    status: "مكتمل",
+    topInterest: "مكتبة المقاييس للبحث العلمي",
+    lastActive: "الآن",
+    avatar: "👧",
+  },
+  {
+    id: 5,
+    name: "يانيس بوزيد",
+    email: "yanis@univ.dz",
+    category: "UNIVERSITY",
+    categoryLabel: "طالب جامعي",
+    institution: "جامعة هواري بومدين للعلوم والتكنولوجيا (USTHB)",
+    gradeOrLevel: "ماستر 1 - ذكاء اصطناعي",
+    status: "مكتمل",
+    topInterest: "مقاييس الكفاءات المهنية",
+    lastActive: "أمس",
+    avatar: "🎓",
+  },
+  {
+    id: 6,
+    name: "نريمان قاسمي",
+    email: "narimane@univ.dz",
+    category: "UNIVERSITY",
+    categoryLabel: "طالبة جامعية",
+    institution: "جامعة تيبازة",
+    gradeOrLevel: "ليسانس 3 - علوم التربية",
+    status: "قيد التنفيذ",
+    topInterest: "مذكرة تخرج - مقاييس نفسية",
+    lastActive: "منذ يومين",
+    avatar: "🎓",
+  },
 ];
 
 export default function StudentList() {
-  const [selectedStudent, setSelectedStudent] = React.useState<any>(null);
-  const [isViewModalOpen, setIsViewModalOpen] = React.useState(false);
+  const [filter, setFilter] = useState<CategoryFilter>('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedBeneficiary, setSelectedBeneficiary] = useState<Beneficiary | null>(null);
+  const [isViewModalOpen, setIsViewModalOpen] = useState(false);
+
+  const filteredBeneficiaries = beneficiaries.filter((item) => {
+    const matchesCategory = filter === 'ALL' || item.category === filter;
+    const matchesSearch = item.name.includes(searchQuery) || item.institution.includes(searchQuery) || item.gradeOrLevel.includes(searchQuery);
+    return matchesCategory && matchesSearch;
+  });
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-in font-arabic">
+      
+      {/* Header with Title and Search */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 ">إدارة التلاميذ</h2>
-          <p className="text-slate-500  text-sm">متابعة أداء التلاميذ ونتائج مقاييسهم</p>
+          <h2 className="text-2xl font-black text-slate-900">إدارة المستفيدين والمسجلين</h2>
+          <p className="text-slate-500 text-sm font-bold mt-0.5">
+            متابعة التلاميذ المتمدرسين وطلبة الجامعات وتطبيق المقاييس لكل فئة
+          </p>
         </div>
+
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
             <input 
               type="text" 
-              placeholder="البحث عن تلميذ..."
-              className="pr-10 pl-4 py-2.5 rounded-xl glass-morphism border border-indigo-100/20 outline-none focus:border-primary-600 transition-all text-sm w-64 shadow-sm text-primary-950 font-bold"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="البحث بالاسم أو المؤسسة..."
+              className="pr-10 pl-4 py-2 rounded-xl bg-white border border-gray-200 outline-none focus:border-purple-600 transition-all text-xs sm:text-sm w-64 shadow-xs font-bold text-slate-800"
             />
           </div>
-          <button onClick={() => alert('إعدادات الفلترة قيد التطوير')} className="p-2.5 glass-morphism border border-indigo-100/20 rounded-xl text-slate-500 hover:text-primary-600 shadow-sm transition-all">
-            <Filter size={18} />
-          </button>
         </div>
       </div>
 
-      <div className="glass-morphism rounded-3xl border border-white/40 overflow-hidden shadow-sm">
+      {/* Distinction Filter Tabs (التفريق بين التلاميذ وطلاب الجامعة) */}
+      <div className="flex items-center gap-2 border-b border-gray-200 pb-3">
+        <button
+          onClick={() => setFilter('ALL')}
+          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
+            filter === 'ALL'
+              ? 'bg-[#38266f] text-white shadow-sm'
+              : 'bg-white hover:bg-gray-100 text-gray-600 border border-gray-200'
+          }`}
+        >
+          كافة المسجلين ({beneficiaries.length})
+        </button>
+
+        <button
+          onClick={() => setFilter('PUPIL')}
+          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+            filter === 'PUPIL'
+              ? 'bg-blue-600 text-white shadow-sm'
+              : 'bg-white hover:bg-blue-50 text-blue-800 border border-blue-200'
+          }`}
+        >
+          <span>🎒 تلاميذ المدارس (متوسط / ثانوي)</span>
+          <span className="bg-blue-100 text-blue-900 text-[10px] px-1.5 py-0.2 rounded-full">
+            {beneficiaries.filter((b) => b.category === 'PUPIL').length}
+          </span>
+        </button>
+
+        <button
+          onClick={() => setFilter('UNIVERSITY')}
+          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+            filter === 'UNIVERSITY'
+              ? 'bg-purple-700 text-white shadow-sm'
+              : 'bg-white hover:bg-purple-50 text-purple-800 border border-purple-200'
+          }`}
+        >
+          <span>🎓 طلبة الجامعة والباحثين</span>
+          <span className="bg-purple-100 text-purple-900 text-[10px] px-1.5 py-0.2 rounded-full">
+            {beneficiaries.filter((b) => b.category === 'UNIVERSITY').length}
+          </span>
+        </button>
+      </div>
+
+      {/* Table */}
+      <div className="bg-white rounded-3xl border border-gray-200/80 overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-right border-collapse">
             <thead>
-              <tr className="bg-white/60  text-slate-700 text-xs font-bold uppercase tracking-wider">
-                <th className="px-6 py-4">التلميذ</th>
-                <th className="px-6 py-4">المرحلة</th>
+              <tr className="bg-gray-50 text-slate-700 text-xs font-black uppercase tracking-wider border-b border-gray-100">
+                <th className="px-6 py-4">المستفيد</th>
+                <th className="px-6 py-4">نوع المستفيد والتصنيف</th>
+                <th className="px-6 py-4">المؤسسة / المدرسة</th>
+                <th className="px-6 py-4">المستوى / التخصص</th>
                 <th className="px-6 py-4">حالة المقاييس</th>
-                <th className="px-6 py-4">أعلى ميل</th>
-                <th className="px-6 py-4">آخر نشاط</th>
+                <th className="px-6 py-4">الميول / الاستخدام</th>
                 <th className="px-6 py-4 text-center">الإجراءات</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50 ">
-              {students.map((student, idx) => (
+            <tbody className="divide-y divide-gray-100 text-xs sm:text-sm">
+              {filteredBeneficiaries.map((b, idx) => (
                 <motion.tr 
-                  key={student.id}
-                  initial={{ opacity: 0, x: 10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.05 }}
-                  className="hover:bg-white/60  transition-colors group"
+                  key={b.id}
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.04 }}
+                  className="hover:bg-purple-50/40 transition-colors group"
                 >
+                  {/* Name */}
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-slate-100  flex items-center justify-center font-bold text-primary-600">
-                        {student.name[0]}
+                      <div className="w-10 h-10 rounded-2xl bg-gray-100 flex items-center justify-center text-lg">
+                        {b.avatar}
                       </div>
                       <div>
-                        <div className="text-sm font-bold text-slate-900 ">{student.name}</div>
-                        <div className="text-[10px] text-slate-500">{student.email}</div>
+                        <div className="font-black text-slate-900">{b.name}</div>
+                        <div className="text-[11px] text-slate-500 font-bold" dir="ltr">{b.email}</div>
                       </div>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-sm font-medium text-slate-600 ">
-                    {student.grade}
-                  </td>
+
+                  {/* Category Badge */}
                   <td className="px-6 py-4">
-                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold
-                      ${student.status === 'مكتمل' ? 'bg-green-100 text-green-600' : 
-                        student.status === 'قيد التنفيذ' ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 text-slate-500'}`}>
-                      {student.status === 'مكتمل' ? <CheckCircle2 size={12} /> : <Clock size={12} />}
-                      {student.status}
+                    {b.category === 'PUPIL' ? (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-blue-50 text-blue-700 border border-blue-200">
+                        🎒 تلميذ مدرسي
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-purple-50 text-purple-700 border border-purple-200">
+                        🎓 طالب جامعي
+                      </span>
+                    )}
+                  </td>
+
+                  {/* Institution */}
+                  <td className="px-6 py-4 text-xs font-bold text-gray-700">
+                    {b.institution}
+                  </td>
+
+                  {/* Grade / Level */}
+                  <td className="px-6 py-4 text-xs font-bold text-[#1e2a5e]">
+                    {b.gradeOrLevel}
+                  </td>
+
+                  {/* Status */}
+                  <td className="px-6 py-4">
+                    <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                      b.status === 'مكتمل'
+                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        : 'bg-amber-50 text-amber-700 border border-amber-200'
+                    }`}>
+                      {b.status === 'مكتمل' ? <CheckCircle2 size={12} /> : <Clock size={12} />}
+                      {b.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-sm font-bold text-primary-600">
-                    {student.topInterest}
+
+                  {/* Top Interest */}
+                  <td className="px-6 py-4 text-xs font-bold text-purple-900">
+                    {b.topInterest}
                   </td>
-                  <td className="px-6 py-4 text-xs text-slate-500">
-                    {student.lastActive}
-                  </td>
+
+                  {/* Actions */}
                   <td className="px-6 py-4 text-center">
-                    <button onClick={() => { setSelectedStudent(student); setIsViewModalOpen(true); }} className="p-2 text-slate-500 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-all" title="معاينة التقرير">
-                      <ArrowLeft size={16} />
-                    </button>
-                    <button onClick={() => alert('المزيد من الخيارات')} className="p-2 text-slate-500 hover:text-slate-600 rounded-lg transition-all">
-                      <MoreHorizontal size={16} />
+                    <button 
+                      onClick={() => { setSelectedBeneficiary(b); setIsViewModalOpen(true); }}
+                      className="px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs font-bold transition-all cursor-pointer"
+                    >
+                      عرض الملف
                     </button>
                   </td>
                 </motion.tr>
@@ -101,38 +275,38 @@ export default function StudentList() {
             </tbody>
           </table>
         </div>
-        <div className="p-6 border-t border-indigo-100/10 flex items-center justify-between text-xs font-bold">
-          <span className="text-slate-600">عرض 5 من أصل 1,240 تلميذ</span>
-          <div className="flex items-center gap-2">
-             <button onClick={() => alert('الصفحة السابقة')} className="px-3 py-1 rounded border border-slate-200 text-slate-500">السابق</button>
-             <button className="px-3 py-1 rounded bg-primary-600 text-white">1</button>
-             <button onClick={() => alert('الانتقال للصفحة 2')} className="px-3 py-1 rounded border border-slate-200 text-slate-600">2</button>
-             <button onClick={() => alert('الصفحة التالية')} className="px-3 py-1 rounded border border-slate-200 text-slate-600">التالي</button>
-          </div>
-        </div>
       </div>
 
-      {isViewModalOpen && selectedStudent && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="glass-morphism w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl border border-white/40 p-6 text-right">
-             <h3 className="text-xl font-bold text-slate-900 mb-2">تفاصيل التلميذ</h3>
-             <div className="p-4 bg-slate-50 rounded-xl font-medium text-sm space-y-2 mb-6">
-               <p><span className="font-bold">الاسم:</span> {selectedStudent.name}</p>
-               <p><span className="font-bold">البريد:</span> {selectedStudent.email}</p>
-               <p><span className="font-bold">المرحلة:</span> {selectedStudent.grade}</p>
-               <p><span className="font-bold">حالة المقاييس:</span> {selectedStudent.status}</p>
-               <p><span className="font-bold">أعلى ميل:</span> {selectedStudent.topInterest}</p>
-               <p><span className="font-bold">آخر نشاط:</span> {selectedStudent.lastActive}</p>
+      {/* Modal Details */}
+      {isViewModalOpen && selectedBeneficiary && (
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-gray-100 p-6 text-right">
+             <div className="flex items-center justify-between pb-4 border-b border-gray-100 mb-4">
+               <h3 className="text-lg font-black text-slate-900">
+                 {selectedBeneficiary.category === 'PUPIL' ? 'ملف التلميذ المدرسي' : 'ملف الطالب الجامعي'}
+               </h3>
+               <span className="text-2xl">{selectedBeneficiary.avatar}</span>
              </div>
+
+             <div className="p-4 bg-gray-50 rounded-2xl font-bold text-xs space-y-2.5 mb-6 text-gray-700">
+               <p><span className="text-gray-400">الاسم:</span> {selectedBeneficiary.name}</p>
+               <p><span className="text-gray-400">التصنيف:</span> {selectedBeneficiary.categoryLabel}</p>
+               <p><span className="text-gray-400">المؤسسة:</span> {selectedBeneficiary.institution}</p>
+               <p><span className="text-gray-400">المستوى:</span> {selectedBeneficiary.gradeOrLevel}</p>
+               <p><span className="text-gray-400">البريد:</span> {selectedBeneficiary.email}</p>
+               <p><span className="text-gray-400">الميول / الاستخدام:</span> {selectedBeneficiary.topInterest}</p>
+             </div>
+
              <button 
                onClick={() => setIsViewModalOpen(false)}
-               className="w-full py-2.5 bg-primary-600 text-white rounded-xl font-bold hover:bg-primary-700 transition-colors shadow-sm text-sm"
+               className="w-full py-2.5 bg-[#38266f] text-white rounded-xl font-bold hover:bg-[#2d1e58] transition-colors shadow-xs text-xs cursor-pointer"
              >
-               إغلاق
+               إغلاق الملف
              </button>
           </div>
         </div>
       )}
+
     </div>
   );
 }

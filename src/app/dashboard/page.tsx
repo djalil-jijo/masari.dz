@@ -60,12 +60,17 @@ export default function StudentDashboard() {
   const [currentUser, setCurrentUser] = useState<UserData | null>(null);
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
 
-  // Authentication Guard: Only logged-in STUDENT users can access this profile
+  // Authentication Guard: Only logged-in University Student users can access this profile
   useEffect(() => {
     const user = getCurrentUser();
     const role = localStorage.getItem('userRole');
 
-    if (!user || role !== 'STUDENT') {
+    if (!user) {
+      router.push('/login?unauthorized=true');
+    } else if (role === 'PUPIL') {
+      // Redirect school pupils to their dedicated school guidance dashboard
+      router.push('/pupil/dashboard');
+    } else if (role !== 'UNIVERSITY_STUDENT' && role !== 'STUDENT') {
       router.push('/login?unauthorized=true');
     } else {
       setCurrentUser(user);
