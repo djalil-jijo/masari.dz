@@ -104,15 +104,19 @@ const beneficiaries: Beneficiary[] = [
   },
 ];
 
-export default function StudentList() {
+interface StudentListProps {
+  mode?: 'counselor' | 'specialist';
+}
+
+export default function StudentList({ mode = 'counselor' }: StudentListProps = {}) {
   const [filter, setFilter] = useState<CategoryFilter>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBeneficiary, setSelectedBeneficiary] = useState<Beneficiary | null>(null);
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
 
   const filteredBeneficiaries = beneficiaries.filter((item) => {
-    const matchesCategory = filter === 'ALL' || item.category === filter;
-    const matchesSearch = item.name.includes(searchQuery) || item.institution.includes(searchQuery) || item.gradeOrLevel.includes(searchQuery);
+    const matchesCategory = mode === 'specialist' || filter === 'ALL' || item.category === filter;
+    const matchesSearch = item.name.includes(searchQuery) || item.institution.includes(searchQuery) || item.gradeOrLevel.includes(searchQuery) || item.email.includes(searchQuery);
     return matchesCategory && matchesSearch;
   });
 
@@ -122,9 +126,13 @@ export default function StudentList() {
       {/* Header with Title and Search */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-black text-slate-900">إدارة المستفيدين والمسجلين</h2>
+          <h2 className="text-2xl font-black text-slate-900">
+            {mode === 'specialist' ? 'إدارة العملاء والمستفيدين' : 'إدارة المستفيدين والمسجلين'}
+          </h2>
           <p className="text-slate-500 text-sm font-bold mt-0.5">
-            متابعة التلاميذ المتمدرسين وطلبة الجامعات وتطبيق المقاييس لكل فئة
+            {mode === 'specialist' 
+              ? 'متابعة سجل العملاء وتطبيق المقاييس النفسية ومواعيد الجلسات العيادية'
+              : 'متابعة التلاميذ المتمدرسين وطلبة الجامعات وتطبيق المقاييس لكل فئة'}
           </p>
         </div>
 
@@ -135,54 +143,56 @@ export default function StudentList() {
               type="text" 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="البحث بالاسم أو المؤسسة..."
+              placeholder={mode === 'specialist' ? "البحث باسم العميل أو البريد..." : "البحث بالاسم أو المؤسسة..."}
               className="pr-10 pl-4 py-2 rounded-xl bg-white border border-gray-200 outline-none focus:border-purple-600 transition-all text-xs sm:text-sm w-64 shadow-xs font-bold text-slate-800"
             />
           </div>
         </div>
       </div>
 
-      {/* Distinction Filter Tabs (التفريق بين التلاميذ وطلاب الجامعة) */}
-      <div className="flex items-center gap-2 border-b border-gray-200 pb-3">
-        <button
-          onClick={() => setFilter('ALL')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
-            filter === 'ALL'
-              ? 'bg-[#38266f] text-white shadow-sm'
-              : 'bg-white hover:bg-gray-100 text-gray-600 border border-gray-200'
-          }`}
-        >
-          كافة المسجلين ({beneficiaries.length})
-        </button>
+      {/* Distinction Filter Tabs - Only for Counselor (Hidden for Specialist) */}
+      {mode !== 'specialist' && (
+        <div className="flex items-center gap-2 border-b border-gray-200 pb-3">
+          <button
+            onClick={() => setFilter('ALL')}
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
+              filter === 'ALL'
+                ? 'bg-[#38266f] text-white shadow-sm'
+                : 'bg-white hover:bg-gray-100 text-gray-600 border border-gray-200'
+            }`}
+          >
+            كافة المسجلين ({beneficiaries.length})
+          </button>
 
-        <button
-          onClick={() => setFilter('PUPIL')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 ${
-            filter === 'PUPIL'
-              ? 'bg-blue-600 text-white shadow-sm'
-              : 'bg-white hover:bg-blue-50 text-blue-800 border border-blue-200'
-          }`}
-        >
-          <span>🎒 تلاميذ المدارس (متوسط / ثانوي)</span>
-          <span className="bg-blue-100 text-blue-900 text-[10px] px-1.5 py-0.2 rounded-full">
-            {beneficiaries.filter((b) => b.category === 'PUPIL').length}
-          </span>
-        </button>
+          <button
+            onClick={() => setFilter('PUPIL')}
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+              filter === 'PUPIL'
+                ? 'bg-blue-600 text-white shadow-sm'
+                : 'bg-white hover:bg-blue-50 text-blue-800 border border-blue-200'
+            }`}
+          >
+            <span>🎒 تلاميذ المدارس (متوسط / ثانوي)</span>
+            <span className="bg-blue-100 text-blue-900 text-[10px] px-1.5 py-0.2 rounded-full">
+              {beneficiaries.filter((b) => b.category === 'PUPIL').length}
+            </span>
+          </button>
 
-        <button
-          onClick={() => setFilter('UNIVERSITY')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 ${
-            filter === 'UNIVERSITY'
-              ? 'bg-purple-700 text-white shadow-sm'
-              : 'bg-white hover:bg-purple-50 text-purple-800 border border-purple-200'
-          }`}
-        >
-          <span>🎓 طلبة الجامعة والباحثين</span>
-          <span className="bg-purple-100 text-purple-900 text-[10px] px-1.5 py-0.2 rounded-full">
-            {beneficiaries.filter((b) => b.category === 'UNIVERSITY').length}
-          </span>
-        </button>
-      </div>
+          <button
+            onClick={() => setFilter('UNIVERSITY')}
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer flex items-center gap-1.5 ${
+              filter === 'UNIVERSITY'
+                ? 'bg-purple-700 text-white shadow-sm'
+                : 'bg-white hover:bg-purple-50 text-purple-800 border border-purple-200'
+            }`}
+          >
+            <span>🎓 طلبة الجامعة والباحثين</span>
+            <span className="bg-purple-100 text-purple-900 text-[10px] px-1.5 py-0.2 rounded-full">
+              {beneficiaries.filter((b) => b.category === 'UNIVERSITY').length}
+            </span>
+          </button>
+        </div>
+      )}
 
       {/* Table */}
       <div className="bg-white rounded-3xl border border-gray-200/80 overflow-hidden shadow-xs">
@@ -191,11 +201,22 @@ export default function StudentList() {
             <thead>
               <tr className="bg-gray-50 text-slate-700 text-xs font-black uppercase tracking-wider border-b border-gray-100">
                 <th className="px-6 py-4">المستفيد</th>
-                <th className="px-6 py-4">نوع المستفيد والتصنيف</th>
-                <th className="px-6 py-4">المؤسسة / المدرسة</th>
-                <th className="px-6 py-4">المستوى / التخصص</th>
-                <th className="px-6 py-4">حالة المقاييس</th>
-                <th className="px-6 py-4">الميول / الاستخدام</th>
+                {mode !== 'specialist' && (
+                  <>
+                    <th className="px-6 py-4">نوع المستفيد والتصنيف</th>
+                    <th className="px-6 py-4">المؤسسة / المدرسة</th>
+                    <th className="px-6 py-4">المستوى / التخصص</th>
+                  </>
+                )}
+                <th className="px-6 py-4">
+                  {mode === 'specialist' ? 'حالة المقاييس النفسية' : 'حالة المقاييس'}
+                </th>
+                {mode !== 'specialist' && (
+                  <th className="px-6 py-4">الميول / الاستخدام</th>
+                )}
+                {mode === 'specialist' && (
+                  <th className="px-6 py-4">آخر جلسة / نشاط</th>
+                )}
                 <th className="px-6 py-4 text-center">الإجراءات</th>
               </tr>
             </thead>
@@ -221,28 +242,32 @@ export default function StudentList() {
                     </div>
                   </td>
 
-                  {/* Category Badge */}
-                  <td className="px-6 py-4">
-                    {b.category === 'PUPIL' ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-blue-50 text-blue-700 border border-blue-200">
-                        🎒 تلميذ مدرسي
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-purple-50 text-purple-700 border border-purple-200">
-                        🎓 طالب جامعي
-                      </span>
-                    )}
-                  </td>
+                  {mode !== 'specialist' && (
+                    <>
+                      {/* Category Badge */}
+                      <td className="px-6 py-4">
+                        {b.category === 'PUPIL' ? (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-blue-50 text-blue-700 border border-blue-200">
+                            🎒 تلميذ مدرسي
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-purple-50 text-purple-700 border border-purple-200">
+                            🎓 طالب جامعي
+                          </span>
+                        )}
+                      </td>
 
-                  {/* Institution */}
-                  <td className="px-6 py-4 text-xs font-bold text-gray-700">
-                    {b.institution}
-                  </td>
+                      {/* Institution */}
+                      <td className="px-6 py-4 text-xs font-bold text-gray-700">
+                        {b.institution}
+                      </td>
 
-                  {/* Grade / Level */}
-                  <td className="px-6 py-4 text-xs font-bold text-[#1e2a5e]">
-                    {b.gradeOrLevel}
-                  </td>
+                      {/* Grade / Level */}
+                      <td className="px-6 py-4 text-xs font-bold text-[#1e2a5e]">
+                        {b.gradeOrLevel}
+                      </td>
+                    </>
+                  )}
 
                   {/* Status */}
                   <td className="px-6 py-4">
@@ -252,14 +277,25 @@ export default function StudentList() {
                         : 'bg-amber-50 text-amber-700 border border-amber-200'
                     }`}>
                       {b.status === 'مكتمل' ? <CheckCircle2 size={12} /> : <Clock size={12} />}
-                      {b.status}
+                      {mode === 'specialist' 
+                        ? (b.status === 'مكتمل' ? 'تم تطبيق المقاييس' : 'قيد التطبيق')
+                        : b.status}
                     </span>
                   </td>
 
-                  {/* Top Interest */}
-                  <td className="px-6 py-4 text-xs font-bold text-purple-900">
-                    {b.topInterest}
-                  </td>
+                  {mode !== 'specialist' && (
+                    /* Top Interest */
+                    <td className="px-6 py-4 text-xs font-bold text-purple-900">
+                      {b.topInterest}
+                    </td>
+                  )}
+
+                  {mode === 'specialist' && (
+                    /* Last Activity */
+                    <td className="px-6 py-4 text-xs font-bold text-slate-600">
+                      {b.lastActive}
+                    </td>
+                  )}
 
                   {/* Actions */}
                   <td className="px-6 py-4 text-center">
@@ -283,18 +319,29 @@ export default function StudentList() {
           <div className="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-gray-100 p-6 text-right">
              <div className="flex items-center justify-between pb-4 border-b border-gray-100 mb-4">
                <h3 className="text-lg font-black text-slate-900">
-                 {selectedBeneficiary.category === 'PUPIL' ? 'ملف التلميذ المدرسي' : 'ملف الطالب الجامعي'}
+                 {mode === 'specialist'
+                   ? 'الملف العيادي للمستفيد'
+                   : (selectedBeneficiary.category === 'PUPIL' ? 'ملف التلميذ المدرسي' : 'ملف الطالب الجامعي')}
                </h3>
                <span className="text-2xl">{selectedBeneficiary.avatar}</span>
              </div>
 
              <div className="p-4 bg-gray-50 rounded-2xl font-bold text-xs space-y-2.5 mb-6 text-gray-700">
                <p><span className="text-gray-400">الاسم:</span> {selectedBeneficiary.name}</p>
-               <p><span className="text-gray-400">التصنيف:</span> {selectedBeneficiary.categoryLabel}</p>
-               <p><span className="text-gray-400">المؤسسة:</span> {selectedBeneficiary.institution}</p>
-               <p><span className="text-gray-400">المستوى:</span> {selectedBeneficiary.gradeOrLevel}</p>
-               <p><span className="text-gray-400">البريد:</span> {selectedBeneficiary.email}</p>
-               <p><span className="text-gray-400">الميول / الاستخدام:</span> {selectedBeneficiary.topInterest}</p>
+               <p><span className="text-gray-400">البريد الإلكتروني:</span> {selectedBeneficiary.email}</p>
+               {mode !== 'specialist' ? (
+                 <>
+                   <p><span className="text-gray-400">التصنيف:</span> {selectedBeneficiary.categoryLabel}</p>
+                   <p><span className="text-gray-400">المؤسسة:</span> {selectedBeneficiary.institution}</p>
+                   <p><span className="text-gray-400">المستوى:</span> {selectedBeneficiary.gradeOrLevel}</p>
+                   <p><span className="text-gray-400">الميول / الاستخدام:</span> {selectedBeneficiary.topInterest}</p>
+                 </>
+               ) : (
+                 <>
+                   <p><span className="text-gray-400">حالة المقاييس النفسية:</span> {selectedBeneficiary.status === 'مكتمل' ? 'مكتملة ومحللة' : 'قيد المتابعة'}</p>
+                   <p><span className="text-gray-400">آخر موعد / جلسة:</span> {selectedBeneficiary.lastActive}</p>
+                 </>
+               )}
              </div>
 
              <button 

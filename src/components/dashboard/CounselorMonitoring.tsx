@@ -11,20 +11,19 @@ export default function CounselorMonitoring() {
     { label: "المستفيدين النشطين", value: "145", icon: <Users size={20} />, color: "bg-blue-500", trend: "+12%" },
     { label: "جلسات هذا الأسبوع", value: "24", icon: <Calendar size={20} />, color: "bg-purple-500", trend: "+5%" },
     { label: "مقاييس مكتملة", value: "89", icon: <CheckCircle size={20} />, color: "bg-green-500", trend: "+18%" },
-    { label: "تفاعل التلاميذ", value: "92%", icon: <Activity size={20} />, color: "bg-orange-500", trend: "+2%" },
+    { label: "تفاعل العملاء", value: "92%", icon: <Activity size={20} />, color: "bg-orange-500", trend: "+2%" },
   ];
 
   const recentActivities = [
-    { id: 1, action: "أكمل مقياس الميول المهنية", student: "أحمد بوعلام", time: "قبل ساعتين", type: "assessment" },
-    { id: 2, action: "طلب استشارة جديدة", student: "سارة بن علي", time: "قبل 4 ساعات", type: "request" },
-    { id: 3, action: "تم رفع تقرير المتابعة", student: "يانيس بوزيد", time: "أمس", type: "file" },
-    { id: 4, action: "أكمل اختبار القدرات", student: "نريمان قاسمي", time: "أمس", type: "assessment" },
+    { id: 1, action: "تم إكمال مقياس تقدير الذات", student: "سارة علي", time: "قبل ساعتين", type: "assessment" },
+    { id: 2, action: "طلب استشارة نفسية جديدة", student: "محمد بوزيد", time: "قبل 4 ساعات", type: "request" },
+    { id: 3, action: "تم رفع تقرير التقييم النفسي", student: "ياسمين عيساوي", time: "", type: "file" },
   ];
 
   const pendingTasks = [
-    { id: 1, task: "مراجعة تقرير سارة العلي", deadline: "اليوم 14:00", priority: "high" },
-    { id: 2, task: "إعداد خطة توجيه أحمد بن محمد", deadline: "غداً", priority: "medium" },
-    { id: 3, task: "الرد على استفسار أولياء الأمور", deadline: "غداً", priority: "high" },
+    { id: 1, task: "مراجعة تقرير التقييم النفسي للمستفيد محمد", deadline: "اليوم 14:00", priority: "high" },
+    { id: 2, task: "إعداد خطة متابعة نفسية لسارة", deadline: "غداً", priority: "medium" },
+    { id: 3, task: "الرد على استفسار المستفيد أحمد", deadline: "غداً", priority: "high" },
   ];
 
   return (
@@ -33,7 +32,7 @@ export default function CounselorMonitoring() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-primary-950">لوحة المراقبة والإحصاء</h1>
-          <p className="text-slate-700 font-medium mt-1">نظرة عامة على نشاطات تلاميذك ومهامك الإرشادية المنجزة</p>
+          <p className="text-slate-700 font-medium mt-1">نظرة عامة على نشاطاتك ومهامك المنجزة.</p>
         </div>
         <div className="flex bg-white/60 p-1 rounded-xl glass-morphism border border-indigo-100/30 w-fit">
            <button onClick={() => setTimeFilter('today')} className={`px-4 py-2 text-xs font-bold rounded-lg transition-colors ${timeFilter === 'today' ? 'bg-primary-600 text-white shadow-md' : 'text-primary-900 hover:text-primary-600'}`}>اليوم</button>
@@ -149,7 +148,7 @@ export default function CounselorMonitoring() {
                      <div>
                         <div className="text-sm font-bold text-slate-800">{act.action}</div>
                         <div className="text-xs font-medium text-slate-500 mt-0.5">
-                           <span className="text-primary-600 font-bold">{act.student}</span> • {act.time}
+                           <span className="text-primary-600 font-bold">{act.student}</span>{act.time ? ` • ${act.time}` : ''}
                         </div>
                      </div>
                   </div>

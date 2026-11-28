@@ -18,7 +18,7 @@ export interface AssessmentData {
 export const mockAssessments: AssessmentData[] = [
   { id: '1', name: 'مقياس هولاند للميول المهنية', type: 'ميول مهنية', questionsCount: 30, status: 'ACTIVE', lastUpdated: '2023-10-01' },
   { id: '2', name: 'مقياس القدرات العقلية', type: 'قدرات عقلية', questionsCount: 40, status: 'ACTIVE', lastUpdated: '2023-11-15' },
-  { id: '3', name: 'اختبار السمات الشخصية', type: 'سمات شخصية', questionsCount: 60, status: 'DISABLED', lastUpdated: '2023-09-20' },
+  { id: '3', name: 'مقياس السمات الشخصية', type: 'سمات شخصية', questionsCount: 60, status: 'DISABLED', lastUpdated: '2023-09-20' },
   { id: '4', name: 'مقياس تحديد مسار الجامعة', type: 'توجيه أكاديمي', questionsCount: 25, status: 'ACTIVE', lastUpdated: '2024-01-05' },
 ];
 

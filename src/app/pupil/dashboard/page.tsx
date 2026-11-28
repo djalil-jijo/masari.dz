@@ -319,7 +319,7 @@ export default function PupilDashboardPage() {
                     badge: "مكتمل ✓",
                   },
                   {
-                    title: "اختبار القدرات العقلية",
+                    title: "مقياس القدرات العقلية",
                     desc: "قياس التفكير المنطقي، الرياضي، والمكاني",
                     icon: Sparkles,
                     tab: 'assessments' as PupilTab,
@@ -433,7 +433,7 @@ export default function PupilDashboardPage() {
           {activeTab === 'assessments' && (
             <div className="bg-white rounded-3xl p-6 border border-blue-100 shadow-sm">
               <h2 className="text-xl font-black text-[#1e2a5e] mb-2">مقاييس التوجيه المدرسي للتلميذ</h2>
-              <p className="text-gray-500 text-xs font-bold mb-6">اختبارات مكيّفة للوسط المدرسي لتحديد الميول والقدرات</p>
+              <p className="text-gray-500 text-xs font-bold mb-6">مقاييس مكيّفة للوسط المدرسي لتحديد الميول والقدرات</p>
               <TestResults userHolland={userHolland} userAbilities={userAbilities} userPersonality={userPersonality} />
             </div>
           )}

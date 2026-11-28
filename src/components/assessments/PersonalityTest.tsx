@@ -155,7 +155,7 @@ export default function PersonalityTest({ onComplete }: { onComplete: (results: 
             <div className="w-24 h-24 bg-green-100  text-green-600 rounded-full flex items-center justify-center mx-auto mb-8">
               <Check size={48} />
             </div>
-            <h2 className="text-3xl font-bold text-slate-900  mb-4">اكتمل اختبار السمات الشخصية!</h2>
+            <h2 className="text-3xl font-bold text-slate-900  mb-4">اكتمل مقياس السمات الشخصية!</h2>
             <p className="text-slate-600  mb-12 text-lg">
               لقد قمنا بتحليل استجاباتك. يمكنك الآن عرض النتائج ومعرفة كيف تؤثر شخصيتك على مسارك المهني.
             </p>

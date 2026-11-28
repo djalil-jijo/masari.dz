@@ -103,7 +103,7 @@ export default function ResultAnalysis() {
            <div className="bg-gradient-to-br from-indigo-600 to-primary-700 p-8 rounded-3xl text-white shadow-xl relative overflow-hidden">
              <div className="relative z-10">
                <Activity size={32} className="mb-6 opacity-80" />
-               <h4 className="text-xl font-bold mb-2">إجمالي الاختبارات</h4>
+               <h4 className="text-xl font-bold mb-2">إجمالي المقاييس</h4>
                <div className="text-4xl font-bold mb-6">3,854</div>
                <div className="py-3 px-4 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/10 text-xs font-medium leading-relaxed">
                  هناك زيادة بنسبة 12% في عدد المقاييس المنفذة مقارنة بالشهر السابق.

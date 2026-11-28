@@ -16,7 +16,7 @@ export default function AssessmentCenter() {
     },
     {
       id: "mental-ability",
-      title: "اختبار القدرات العقلية العامة",
+      title: "مقياس القدرات العقلية العامة",
       desc: "قياس مهاراتك في الجوانب اللغوية، المنطقية الرياضية، المكانية، وقوة الذاكرة لتحديد نقاط قوتك الذهنية.",
       icon: <Brain className="text-blue-600" size={32} />,
       time: "15-20 دقيقة",
@@ -45,7 +45,7 @@ export default function AssessmentCenter() {
             <ArrowLeft size={18} className="group-hover:translate-x-1 transition-transform" />
             <span>العودة للرئيسية</span>
           </Link>
-          <h1 className="text-4xl md:text-5xl font-black text-primary-950  mb-4">مركز المقاييس والاختبارات</h1>
+          <h1 className="text-4xl md:text-5xl font-black text-primary-950  mb-4">مركز المقاييس</h1>
           <p className="text-slate-900  text-lg font-bold">
             نقدم لك مجموعة من المقاييس العلمية المقننة لمساعدتك في فهم ذاتك وتحديد مسارك المهني والأكاديمي بدقة.
           </p>
@@ -94,7 +94,7 @@ export default function AssessmentCenter() {
           <div className="relative z-10">
             <h4 className="text-xl font-bold mb-3">لماذا هذه المقاييس مهمة؟</h4>
             <p className="text-primary-100 leading-relaxed max-w-2xl">
-              تساعدك هذه الاختبارات على تجنب التخبط في اختيار التخصص الجامعي، وتوفر لك رؤية واضحة حول المهن التي تتوافق مع قدراتك الذهنية وميولك الشخصية، مما يزيد من فرص نجاحك وتميزك في المستقبل.
+              تساعدك هذه المقاييس على تجنب التخبط في اختيار التخصص الجامعي، وتوفر لك رؤية واضحة حول المهن التي تتوافق مع قدراتك الذهنية وميولك الشخصية، مما يزيد من فرص نجاحك وتميزك في المستقبل.
             </p>
           </div>
           <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-white/10 rounded-full blur-3xl"></div>

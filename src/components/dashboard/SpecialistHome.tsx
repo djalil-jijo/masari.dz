@@ -49,7 +49,7 @@ export default function SpecialistHome({
             الأخصائي النفسي في القطاع الخاص
           </h2>
           <p className="text-[#513689] text-sm sm:text-base font-bold leading-relaxed mt-1">
-            أداة متكاملة لإدارة عملائك، وتطبيق المقاييس النفسية والمهنية
+            أداة متكاملة لإدارة عملائك، وتطبيق المقاييس النفسية
             <br className="hidden sm:inline" />
             مع الحصول على تقارير دقيقة وموثوقة
           </p>
@@ -291,11 +291,10 @@ export default function SpecialistHome({
               </button>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 gap-3">
               {[
                 { label: "أدلة التطبيق والتصحيح", icon: FileText, tab: "scales-bank" },
                 { label: "مقاييس نفسية", icon: Brain, tab: "scales-bank" },
-                { label: "اختبارات واستبيانات", icon: ClipboardList, tab: "scales-bank" },
               ].map((item, idx) => {
                 const Icon = item.icon;
                 return (

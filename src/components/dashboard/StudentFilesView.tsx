@@ -3,23 +3,31 @@
 import React, { useState } from 'react';
 import { FileText, Download, Eye, Search, Filter, MoreVertical, FileCode, FileSpreadsheet, X, Upload } from 'lucide-react';
 
-export default function StudentFilesView() {
+interface StudentFilesViewProps {
+  title?: string;
+  beneficiaryLabel?: string;
+}
+
+export default function StudentFilesView({
+  title = "ملفات المستفيدين",
+  beneficiaryLabel = "المستفيد",
+}: StudentFilesViewProps = {}) {
   const [isFileModalOpen, setIsFileModalOpen] = useState(false);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   const [selectedFile, setSelectedFile] = useState<any>(null);
   const files = [
-    { name: "تقرير النفسي - أحمد بوعلام.pdf", type: "PDF", size: "2.4 MB", date: "2026/04/05", student: "أحمد بوعلام" },
-    { name: "نتائج اختبار هولاند.xlsx", type: "XLSX", size: "1.1 MB", date: "2026/04/04", student: "سارة بن علي" },
-    { name: "خطة التوجيه المهني.docx", type: "DOCX", size: "850 KB", date: "2026/04/02", student: "الياس منصوري" },
-    { name: "اختبار الميول الموسع.pdf", type: "PDF", size: "3.2 MB", date: "2026/03/28", student: "نريمان قاسمي" },
-    { name: "شهادة إتمام الجلسات.pdf", type: "PDF", size: "1.5 MB", date: "2026/03/15", student: "أحمد بوعلام" },
+    { name: "تقرير الفحص النفسي العيادي - أحمد بوعلام.pdf", type: "PDF", size: "2.4 MB", date: "2026/04/05", student: "أحمد بوعلام" },
+    { name: "ملف المتابعة ودراسة الحالة - سارة بن علي.pdf", type: "PDF", size: "1.8 MB", date: "2026/04/04", student: "سارة بن علي" },
+    { name: "استمارة المقابلة التشخيصية.docx", type: "DOCX", size: "750 KB", date: "2026/04/02", student: "الياس منصوري" },
+    { name: "تقرير مقياس القلق والاكتئاب - نريمان قاسمي.pdf", type: "PDF", size: "2.1 MB", date: "2026/03/28", student: "نريمان قاسمي" },
+    { name: "شهادة إتمام الجلسات النفسية.pdf", type: "PDF", size: "1.5 MB", date: "2026/03/15", student: "أحمد بوعلام" },
   ];
 
   return (
     <div className="max-w-6xl mx-auto p-6 font-arabic animate-fade-in">
       <div className="flex items-center justify-between mb-10">
         <div>
-          <h1 className="text-3xl font-bold text-primary-950 ">ملفات التلاميذ</h1>
+          <h1 className="text-3xl font-bold text-primary-950 ">{title}</h1>
           <p className="text-slate-700  font-medium mb-4">إدارة الوثائق والتقارير الخاصة بالمستفيدين</p>
           <button onClick={() => setIsUploadModalOpen(true)} className="flex items-center gap-2 px-5 py-2.5 bg-primary-600 text-white rounded-xl font-bold text-sm shadow-lg shadow-primary-600/20 hover:bg-primary-700 transition-all hover:-translate-y-0.5">
              <Upload size={18} />
@@ -30,18 +38,17 @@ export default function StudentFilesView() {
            <Search size={18} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" />
             <input 
               type="text" 
-              placeholder="بحث عن ملف أو تلميذ..."
+              placeholder={`بحث عن ملف أو ${beneficiaryLabel}...`}
               className="w-80 pr-12 pl-4 py-2.5 glass-morphism border border-indigo-100/20  rounded-2xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary-600/20 focus:border-primary-600 transition-all text-primary-950 "
             />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
         {[
           { label: "إجمالي الملفات", value: "145", color: "bg-indigo-500" },
           { label: "تم تحميلها هذا الشهر", value: "28", color: "bg-green-500" },
-          { label: "تقارير تقييم", value: "52", color: "bg-orange-500" },
-          { label: "خطط مهنية", value: "34", color: "bg-purple-500" },
+          { label: "تقارير التقييم والمتابعة النفسية", value: "86", color: "bg-purple-500" },
         ].map((stat, i) => (
           <div key={i} className="glass-morphism p-6 rounded-3xl border border-white/40 shadow-sm relative overflow-hidden group hover:scale-[1.02] transition-transform">
             <div className={`w-10 h-10 ${stat.color} rounded-xl mb-4 shadow-lg ${stat.color}/20`}></div>
@@ -53,7 +60,7 @@ export default function StudentFilesView() {
 
       <div className="glass-morphism rounded-3xl border border-white/40 shadow-sm overflow-hidden">
         <div className="p-6 border-b border-indigo-100/10 flex items-center justify-between bg-white/60 ">
-           <h3 className="font-bold text-primary-950 ">المفات المرفوعة مؤخراً</h3>
+           <h3 className="font-bold text-primary-950 ">الملفات المرفوعة مؤخراً</h3>
            <button onClick={() => alert('إعدادات فلترة الملفات')} className="flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-primary-600 transition-colors">
              <Filter size={14} />
              تصفية حسب النوع
@@ -65,7 +72,7 @@ export default function StudentFilesView() {
             <thead>
               <tr className="bg-indigo-50/30  text-slate-600  text-[10px] font-bold uppercase tracking-wider">
                 <th className="px-6 py-4">اسم الملف</th>
-                <th className="px-6 py-4">التلميذ</th>
+                <th className="px-6 py-4">{beneficiaryLabel}</th>
                 <th className="px-6 py-4 text-center">النوع</th>
                 <th className="px-6 py-4 text-center">الحجم</th>
                 <th className="px-6 py-4 text-center">التاريخ</th>

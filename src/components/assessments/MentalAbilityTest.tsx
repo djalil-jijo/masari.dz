@@ -89,7 +89,7 @@ export default function MentalAbilityTest() {
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-3xl font-black text-primary-950  flex items-center gap-3">
             <Brain className="text-blue-600" size={32} />
-            اختبار القدرات العقلية
+            مقياس القدرات العقلية
           </h2>
           <span className="text-sm font-bold text-slate-700 ">سؤال {currentPage + 1} من {abilityQuestions.length}</span>
         </div>
@@ -156,7 +156,7 @@ export default function MentalAbilityTest() {
               onClick={handleFinish}
               className="flex items-center gap-2 px-8 py-3 bg-primary-600 text-white font-bold rounded-xl shadow-lg shadow-primary-600/20 hover:bg-primary-700 transition-all"
             >
-              إنهاء الاختبار
+              إنهاء المقياس
               <CheckCircle2 size={20} />
             </button>
           ) : (

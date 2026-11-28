@@ -35,7 +35,7 @@ export default function TestResults({
     },
     {
       id: "mental",
-      title: "اختبار القدرات العقلية",
+      title: "مقياس القدرات العقلية",
       icon: <Brain size={24} className="text-blue-600" />,
       score: userAbilities.length > 0 ? "85%" : "--",
       desc: "تفوقت في الجوانب المنطقية واللغوية. لديك قدرة عالية على الاستبصار والتحليل.",

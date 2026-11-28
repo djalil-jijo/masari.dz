@@ -176,7 +176,7 @@ export default function LandingPage() {
                     {" "}
                     هي منصة رقمية متخصصة في{" "}
                     <span className="text-primary-800 py-1 px-2 mx-1 bg-primary-100 rounded-lg whitespace-nowrap">
-                      تفريغ، تنظيم،
+                      تطبيق، تفريغ، تنظيم،
                     </span>{" "}
                     تحليل المقاييس النفسية و المهنية، تهدف إلى دعم{" "}
                     <span className="text-black ">مستشاري التوجيه</span>،{" "}
@@ -204,9 +204,9 @@ export default function LandingPage() {
                       {" "}
                       كما تتيح{" "}
                       <span className="text-rose-700 ">
-                        للمهتمين من غير قطاع التربية كالباحثين
+                        للطلبة الجامعيين
                       </span>{" "}
-                      الوصول إلى مقاييس معتمدة ومدفوعة لإجراء الدراسات العلمية بسهولة و دقة.{" "}
+                      الإطلاع على مقاييس معتمدة ومدفوعة لإجراء الدراسات العلمية بسهولة ودقة.{" "}
                     </p>{" "}
                   </div>{" "}
                 </div>{" "}
@@ -379,7 +379,7 @@ export default function LandingPage() {
                 {
                   step: "1",
                   title: "إنشاء حساب مهني أو مستخدم",
-                  desc: "(أخصائي / مستشار / تلميذ / باحث)",
+                  desc: "(أخصائي / مستشار / تلميذ / طالب جامعي)",
                 },
                 {
                   step: "2",
@@ -486,61 +486,21 @@ export default function LandingPage() {
             </div>{" "}
           </div>{" "}
         </section>{" "}
-        {/* Team Section */}{" "}
-        <section className="py-24 bg-transparent">
-          {" "}
+        {/* Counselors & Specialists Section */}
+        <section className="py-20 bg-transparent">
           <div className="container mx-auto px-4">
-            {" "}
-            <div className="text-center mb-16">
-              {" "}
+            <div className="max-w-4xl mx-auto glass-morphism p-10 md:p-14 rounded-[2.5rem] text-center border border-white/40 shadow-xl relative overflow-hidden">
+              <div className="w-16 h-16 bg-primary-100 text-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm">
+                <Users size={32} />
+              </div>
               <h2 className="text-3xl md:text-5xl font-bold text-black mb-4">
-                نخبة من المستشارين والخبراء
-              </h2>{" "}
-              <p className="text-slate-900 max-w-2xl mx-auto font-medium">
-                نجمع بين الذكاء الاصطناعي والخبرة الإنسانية لتقديم أفضل توجيه
-              </p>{" "}
-            </div>{" "}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {" "}
-              {[
-                {
-                  name: "د.عبد الله زايد",
-                  role: "خبير مقاييس نفسية",
-                  info: "خبرة 15 عاماً في التوجيه المهني",
-                },
-                {
-                  name: "أ.مريم آلاء",
-                  role: "مستشارة أكاديمية",
-                  info: "متخصصة في مسارات التعليم العالي",
-                },
-                {
-                  name: "د.سارة ربيعة",
-                  role: "محلل بيانات تربوية",
-                  info: "خبير في بناء الاختبارات والقدرات",
-                },
-              ].map((member, i) => (
-                <div
-                  key={i}
-                  className="glass-morphism p-8 rounded-3xl text-center border border-white/40 hover:scale-105 transition-transform"
-                >
-                  {" "}
-                  <div className="w-24 h-24 bg-primary-100 rounded-full mx-auto mb-6 flex items-center justify-center text-primary-600 font-bold text-2xl">
-                    {" "}
-                    {member.name[0]}{" "}
-                  </div>{" "}
-                  <h3 className="text-xl font-bold text-primary-900 mb-2">
-                    {member.name}
-                  </h3>{" "}
-                  <div className="text-primary-600 text-sm font-bold mb-4">
-                    {member.role}
-                  </div>{" "}
-                  <p className="text-slate-800 text-xs font-medium">
-                    {member.info}
-                  </p>{" "}
-                </div>
-              ))}{" "}
-            </div>{" "}
-          </div>{" "}
+                نخبة من المستشارين والأخصائيين
+              </h2>
+              <p className="text-slate-900 text-lg md:text-xl max-w-2xl mx-auto font-medium leading-relaxed">
+                نجمع بين الذكاء الاصطناعي والخبرة الإنسانية لتقديم توجيه ودعم أفضل.
+              </p>
+            </div>
+          </div>
         </section>{" "}
         {/* FAQ Section */}{" "}
         <section className="py-24 bg-transparent">

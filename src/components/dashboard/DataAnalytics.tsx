@@ -261,7 +261,7 @@ export default function DataAnalytics() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h3 className="text-xl font-black text-primary-950">نمو مؤشرات الأداء</h3>
-              <p className="text-xs font-bold text-slate-500 mt-1">تحليل زمني لمحاكاة تفاعل التلاميذ مع الاختبارات</p>
+              <p className="text-xs font-bold text-slate-500 mt-1">تحليل زمني لمحاكاة تفاعل العملاء مع المقاييس</p>
             </div>
           </div>
           <div className="h-[300px] w-full">

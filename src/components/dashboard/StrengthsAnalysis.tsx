@@ -111,7 +111,7 @@ export default function StrengthsAnalysis() {
               <TrendingUp size={24} />
             </div>
             <h5 className="font-bold text-lg mb-2">تطور ملحوظ</h5>
-            <p className="text-slate-500 text-sm">تحسنت مهارات حل المشكلات لديك بنسبة 15% منذ الاختبار السابق.</p>
+            <p className="text-slate-500 text-sm">تحسنت مهارات حل المشكلات لديك بنسبة 15% منذ المقياس السابق.</p>
           </div>
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary-600/10 rounded-full blur-2xl"></div>
         </div>

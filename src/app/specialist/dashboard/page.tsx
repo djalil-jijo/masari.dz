@@ -255,7 +255,7 @@ export default function SpecialistDashboardPage() {
           )}
           {activeTab === 'clients' && (
             <div className="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
-              <StudentList />
+              <StudentList mode="specialist" />
             </div>
           )}
           {activeTab === 'scale-analysis' && (
@@ -270,7 +270,7 @@ export default function SpecialistDashboardPage() {
           )}
           {activeTab === 'psych-files' && (
             <div className="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
-              <StudentFilesView />
+              <StudentFilesView title="ملفات المستفيدين" beneficiaryLabel="المستفيد" />
             </div>
           )}
           {activeTab === 'messages' && (

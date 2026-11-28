@@ -31,7 +31,7 @@ export default function AdminDashboard({ setActiveTab }: { setActiveTab?: (tab: 
 
   const stats = [
     { label: "إجمالي التلاميذ", value: "1,240", icon: <Users size={20} />, color: "bg-blue-500", trend: "+12%" },
-    { label: "الاختبارات المنفذة", value: "3,850", icon: <BookOpen size={20} />, color: "bg-purple-500", trend: "+8%" },
+    { label: "المقاييس المنفذة", value: "3,850", icon: <BookOpen size={20} />, color: "bg-purple-500", trend: "+8%" },
     { label: "دقة التوجيه", value: "94%", icon: <Activity size={20} />, color: "bg-green-500", trend: "+4%" },
     { label: "الميول المهنية", value: "واقعية (R)", icon: <TrendingUp size={20} />, color: "bg-orange-500", trend: "نمط غالب" },
   ];
