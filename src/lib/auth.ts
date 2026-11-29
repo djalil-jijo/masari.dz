@@ -38,7 +38,7 @@ export const REGISTERED_ACCOUNTS: Record<string, { password: string; user: UserD
     },
   },
 
-  // 2. حساب الطالبة الجامعية (التعليم العالي / مذكرات التخرج والبحث العلمي - الصورة 1)
+  // 2. حساب الطالبة الجامعية (التعليم العالي / مذكرات التخرج والبحث العلمي)
   'student@masari.com': {
     password: 'student123',
     redirectPath: '/dashboard',
@@ -57,7 +57,7 @@ export const REGISTERED_ACCOUNTS: Record<string, { password: string; user: UserD
     },
   },
 
-  // 3. حساب الأخصائي النفسي في القطاع الخاص (الصورة 2)
+  // 3. حساب الأخصائي النفسي في القطاع الخاص
   'specialist@masari.com': {
     password: 'specialist123',
     redirectPath: '/specialist/dashboard',
@@ -74,7 +74,7 @@ export const REGISTERED_ACCOUNTS: Record<string, { password: string; user: UserD
     },
   },
 
-  // 4. حساب مستشار التوجيه والصحة المدرسية (الصورة 3)
+  // 4. حساب مستشار التوجيه والصحة المدرسية
   'counselor@masari.com': {
     password: 'counselor123',
     redirectPath: '/counselor/dashboard',
@@ -92,7 +92,25 @@ export const REGISTERED_ACCOUNTS: Record<string, { password: string; user: UserD
     },
   },
 
-  // 5. حساب مدير النظام المركزي (Admin)
+  // 5. حساب الأخصائي النفسي المدرسي
+  'school-specialist@masari.com': {
+    password: 'school123',
+    redirectPath: '/school-specialist/dashboard',
+    user: {
+      id: 'usr_school_specialist_01',
+      name: 'د. خولة بلعيد',
+      email: 'school-specialist@masari.com',
+      role: 'SCHOOL_SPECIALIST',
+      title: 'أخصائية نفسية مدرسية',
+      status: 'ACTIVE',
+      joinDate: '2024-09-01',
+      school: 'ثانوية الرياضيات الوطنية بالقبة',
+      userCategory: 'SCHOOL_SPECIALIST',
+      avatar: '🧠',
+    },
+  },
+
+  // 6. حساب مدير النظام المركزي (Admin)
   'admin@masari.com': {
     password: 'admin123',
     redirectPath: '/admin',

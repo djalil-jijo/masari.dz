@@ -1,8 +1,8 @@
 import { fakerAR as faker } from '@faker-js/faker';
 
-export type Role = 'ADMIN' | 'COUNSELOR' | 'SPECIALIST' | 'STUDENT' | 'UNIVERSITY_STUDENT' | 'PUPIL';
+export type Role = 'ADMIN' | 'COUNSELOR' | 'SPECIALIST' | 'SCHOOL_SPECIALIST' | 'STUDENT' | 'UNIVERSITY_STUDENT' | 'PUPIL';
 export type Status = 'ACTIVE' | 'SUSPENDED';
-export type UserCategory = 'PUPIL' | 'UNIVERSITY_STUDENT' | 'PROFESSIONAL' | 'COUNSELOR' | 'ADMIN';
+export type UserCategory = 'PUPIL' | 'UNIVERSITY_STUDENT' | 'PROFESSIONAL' | 'COUNSELOR' | 'SCHOOL_SPECIALIST' | 'ADMIN';
 
 export interface UserData {
   id: string;
@@ -106,9 +106,22 @@ export const generateMockUsers = (count: number = 100): UserData[] => {
       userCategory: 'PROFESSIONAL',
       avatar: '🧕',
     },
-    // 6. مدير النظام
+    // 6. أخصائي نفسي مدرسي
     {
       id: '6',
+      name: 'د. خولة بلعيد',
+      email: 'school-specialist@masari.com',
+      role: 'SCHOOL_SPECIALIST',
+      status: 'ACTIVE',
+      joinDate: '2024-09-01',
+      school: 'ثانوية الرياضيات الوطنية بالقبة',
+      title: 'أخصائية نفسية مدرسية',
+      userCategory: 'SCHOOL_SPECIALIST',
+      avatar: '🧠',
+    },
+    // 7. مدير النظام
+    {
+      id: '7',
       name: 'مدير النظام',
       email: 'admin@masari.com',
       role: 'ADMIN',
