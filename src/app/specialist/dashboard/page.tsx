@@ -260,7 +260,7 @@ export default function SpecialistDashboardPage() {
           )}
           {activeTab === 'scale-analysis' && (
             <div className="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
-              <ResultAnalysis />
+              <ResultAnalysis mode="specialist" />
             </div>
           )}
           {activeTab === 'sessions' && (

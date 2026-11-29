@@ -74,25 +74,25 @@ export const REGISTERED_ACCOUNTS: Record<string, { password: string; user: UserD
     },
   },
 
-  // 4. حساب مستشار التوجيه والصحة المدرسية
+  // 4. حساب مستشار التوجيه والإرشاد المدرسي والمهني
   'counselor@masari.com': {
     password: 'counselor123',
     redirectPath: '/counselor/dashboard',
     user: {
       id: 'usr_counselor_01',
-      name: 'د. خولة بلعيد',
+      name: 'أ. كمال طاهري',
       email: 'counselor@masari.com',
       role: 'COUNSELOR',
-      title: 'أخصائية نفسية صحة مدرسية',
+      title: 'مستشار التوجيه والإرشاد المدرسي والمهني',
       status: 'ACTIVE',
       joinDate: '2022-09-01',
       school: 'ثانوية الرياضيات الوطنية بالقبة',
       userCategory: 'COUNSELOR',
-      avatar: '🧕',
+      avatar: '🧭',
     },
   },
 
-  // 5. حساب الأخصائي النفسي المدرسي
+  // 5. حساب الأخصائي النفسي المدرسي (الصحة المدرسية)
   'school-specialist@masari.com': {
     password: 'school123',
     redirectPath: '/school-specialist/dashboard',
@@ -101,10 +101,10 @@ export const REGISTERED_ACCOUNTS: Record<string, { password: string; user: UserD
       name: 'د. خولة بلعيد',
       email: 'school-specialist@masari.com',
       role: 'SCHOOL_SPECIALIST',
-      title: 'أخصائية نفسية مدرسية',
+      title: 'أخصائية نفسية في الصحة المدرسية',
       status: 'ACTIVE',
       joinDate: '2024-09-01',
-      school: 'ثانوية الرياضيات الوطنية بالقبة',
+      school: 'وحدة الكشف والمتابعة (UDS) - ثانوية الرياضيات بالقبة',
       userCategory: 'SCHOOL_SPECIALIST',
       avatar: '🧠',
     },

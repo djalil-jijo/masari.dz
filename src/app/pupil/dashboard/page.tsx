@@ -434,7 +434,7 @@ export default function PupilDashboardPage() {
             <div className="bg-white rounded-3xl p-6 border border-blue-100 shadow-sm">
               <h2 className="text-xl font-black text-[#1e2a5e] mb-2">مقاييس التوجيه المدرسي للتلميذ</h2>
               <p className="text-gray-500 text-xs font-bold mb-6">مقاييس مكيّفة للوسط المدرسي لتحديد الميول والقدرات</p>
-              <TestResults userHolland={userHolland} userAbilities={userAbilities} userPersonality={userPersonality} />
+              <TestResults userHolland={userHolland} />
             </div>
           )}
 

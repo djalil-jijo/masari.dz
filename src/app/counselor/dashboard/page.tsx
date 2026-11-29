@@ -17,9 +17,11 @@ import {
   Search,
   ChevronDown,
   ShieldCheck,
+  ClipboardList,
+  Calendar,
 } from 'lucide-react';
 import Link from 'next/link';
-import CounselorHome from '@/components/dashboard/CounselorHome';
+import GuidanceCounselorHome from '@/components/dashboard/GuidanceCounselorHome';
 import StudentList from '@/components/dashboard/StudentList';
 import ResultAnalysis from '@/components/dashboard/ResultAnalysis';
 import CounselorProfile from '@/components/dashboard/CounselorProfile';
@@ -33,24 +35,24 @@ import { UserData } from '@/lib/data/mockUsers';
 
 type CounselorTab =
   | 'home'
+  | 'orientation-wishes'
+  | 'counseling-sessions'
   | 'scales-bank'
-  | 'beneficiaries'
   | 'reports'
-  | 'remote-consult'
   | 'messages'
   | 'settings'
   | 'profile'
-  | 'sessions'
-  | 'student-files';
+  | 'student-files'
+  | 'remote-consult';
 
 const NAV_ITEMS: { id: CounselorTab; label: string; icon: React.ReactNode }[] = [
-  { id: 'home',           label: 'الرئيسية',              icon: <Home size={18} /> },
-  { id: 'scales-bank',    label: 'بنك المقاييس',           icon: <BookOpen size={18} /> },
-  { id: 'beneficiaries',  label: 'إدارة المستفيدين',      icon: <Users size={18} /> },
-  { id: 'reports',        label: 'تقارير ونتائج',          icon: <BarChart3 size={18} /> },
-  { id: 'remote-consult', label: 'الاستشارات عن بعد',     icon: <Video size={18} /> },
-  { id: 'messages',       label: 'الرسائل والإشعارات',    icon: <Mail size={18} /> },
-  { id: 'settings',       label: 'الإعدادات',              icon: <Settings size={18} /> },
+  { id: 'home',               label: 'الرئيسية',                  icon: <Home size={18} /> },
+  { id: 'orientation-wishes', label: 'بطاقات رغبات التوجيه',      icon: <ClipboardList size={18} /> },
+  { id: 'counseling-sessions',label: 'مقابلات التوجيه',           icon: <Calendar size={18} /> },
+  { id: 'scales-bank',        label: 'بنك مقاييس الميول والشعب',  icon: <BookOpen size={18} /> },
+  { id: 'reports',            label: 'تقارير ونتائج التوجيه',     icon: <BarChart3 size={18} /> },
+  { id: 'messages',           label: 'الرسائل والإشعارات',        icon: <Mail size={18} /> },
+  { id: 'settings',           label: 'الإعدادات',                 icon: <Settings size={18} /> },
 ];
 
 export default function CounselorDashboardPage() {
@@ -60,7 +62,6 @@ export default function CounselorDashboardPage() {
   const [currentUser, setCurrentUser] = useState<UserData | null>(null);
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
 
-  // Authentication Guard: Only logged-in COUNSELOR users can access this account
   useEffect(() => {
     const user = getCurrentUser();
     const role = localStorage.getItem('userRole');
@@ -83,13 +84,12 @@ export default function CounselorDashboardPage() {
     setIsSidebarOpen(false);
   };
 
-  // Loading barrier during auth verification
   if (isLoadingAuth) {
     return (
       <div className="min-h-screen bg-[#f7f5fd] flex flex-col items-center justify-center font-arabic" dir="rtl">
         <div className="w-16 h-16 rounded-full border-4 border-purple-200 border-t-[#38266f] animate-spin mb-4"></div>
-        <p className="text-[#2e1d68] font-bold text-base">جاري التحقق من بيانات حساب مستشار الصحة المدرسية...</p>
-        <p className="text-gray-500 text-xs mt-1">بروفايل أخصائي التوجيه والصحة المدرسية</p>
+        <p className="text-[#2e1d68] font-bold text-base">جاري التحقق من حساب مستشار التوجيه والإرشاد المهني...</p>
+        <p className="text-gray-500 text-xs mt-1">بروفايل مستشار التوجيه والإرشاد المدرسي والمهني</p>
       </div>
     );
   }
@@ -104,7 +104,6 @@ export default function CounselorDashboardPage() {
       dir="rtl"
     >
       <div className="bg-[#38266f] rounded-3xl p-3 flex flex-col justify-between shadow-lg h-full min-h-[640px]">
-        {/* Mobile close */}
         {mobile && (
           <div className="flex justify-end p-2">
             <button onClick={() => setIsSidebarOpen(false)} className="text-white/70 hover:text-white">
@@ -113,7 +112,6 @@ export default function CounselorDashboardPage() {
           </div>
         )}
 
-        {/* Nav Items */}
         <nav className="space-y-1.5 pt-2">
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
@@ -135,7 +133,6 @@ export default function CounselorDashboardPage() {
             );
           })}
 
-          {/* Logout button in sidebar (matching Image 3) */}
           <button
             onClick={handleLogout}
             className="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold text-red-300 hover:bg-red-500/10 transition-all text-right cursor-pointer mt-2"
@@ -145,14 +142,13 @@ export default function CounselorDashboardPage() {
           </button>
         </nav>
 
-        {/* Bottom Platform Card (matching Image 3: منصة مساري للتوجيه، الدعم، والنجاح) */}
         <div className="pt-4 px-2 pb-2">
           <div className="bg-[#fef9ee] rounded-2xl p-4 text-center border border-amber-200/60 shadow-xs flex flex-col items-center justify-center">
             <div className="w-11 h-11 rounded-2xl bg-[#ede8fc] flex items-center justify-center text-purple-700 font-black text-xl mb-2 shadow-xs">
-              🎓
+              🧭
             </div>
             <h4 className="text-xs font-black text-[#2e1d68]">منصة مساري</h4>
-            <p className="text-[10px] text-gray-600 font-bold mt-0.5">للتوجيه، الدعم، والنجاح</p>
+            <p className="text-[10px] text-gray-600 font-bold mt-0.5">التوجيه والإرشاد المهني</p>
           </div>
         </div>
       </div>
@@ -161,11 +157,10 @@ export default function CounselorDashboardPage() {
 
   return (
     <div className="min-h-screen bg-[#f7f5fd] font-arabic flex flex-col" dir="rtl">
-      
+
       {/* ── Top Header ── */}
       <header className="h-20 bg-white border-b border-purple-100/60 px-4 md:px-8 flex items-center justify-between sticky top-0 z-30 shadow-xs">
-        
-        {/* Right side: Logo + Schoolboy mascot & Mobile Toggle */}
+
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsSidebarOpen(true)}
@@ -184,27 +179,22 @@ export default function CounselorDashboardPage() {
                 مقاييس . دعم . توجيه أفضل
               </span>
             </div>
-            {/* Mascot Student Boy Icon */}
             <div className="w-10 h-10 rounded-xl bg-purple-100/80 flex items-center justify-center text-xl shadow-xs">
               🎒
             </div>
           </Link>
         </div>
 
-        {/* Center: Search pill */}
         <div className="hidden sm:flex items-center justify-between bg-white border border-purple-200/80 rounded-full px-5 py-2.5 w-72 md:w-96 shadow-xs hover:border-purple-300 transition-colors">
           <input
             type="text"
-            placeholder="... البحث عن مقياس"
+            placeholder="... البحث عن مقياس ميول أو شعبة"
             className="bg-transparent text-sm text-[#2e1d68] placeholder:text-gray-400 outline-none flex-1 text-right font-medium"
           />
           <Search size={18} className="text-purple-700 mr-2 shrink-0" />
         </div>
 
-        {/* Left side: Avatar + Notifications (matching Image 3) */}
         <div className="flex items-center gap-4">
-          
-          {/* Bell with red badge '2' */}
           <button className="relative p-2 text-gray-600 hover:text-purple-700 transition-colors">
             <Bell size={21} />
             <span className="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[10px] font-black rounded-full flex items-center justify-center">
@@ -214,8 +204,7 @@ export default function CounselorDashboardPage() {
 
           <div className="h-6 w-[1px] bg-gray-200 hidden sm:block"></div>
 
-          {/* User profile with Dr. Avatar */}
-          <div 
+          <div
             onClick={() => setActiveTab('settings')}
             className="flex items-center gap-2.5 cursor-pointer hover:opacity-85 transition-opacity"
             title="إعدادات الحساب والملف الشخصي"
@@ -223,37 +212,39 @@ export default function CounselorDashboardPage() {
             <ChevronDown size={14} className="text-gray-500" />
             <div className="text-right hidden sm:block">
               <p className="text-xs font-black text-[#2e1d68] leading-tight">
-                {currentUser?.name || 'د. خولة بلعيد'}
+                {currentUser?.name || 'أ. كمال طاهري'}
               </p>
               <p className="text-[11px] text-purple-600 font-bold">
-                {currentUser?.title || 'أخصائية نفسية صحة مدرسية'}
+                {currentUser?.title || 'مستشار التوجيه والإرشاد المدرسي والمهني'}
               </p>
             </div>
-            {/* Doctor Avatar */}
             <div className="w-10 h-10 rounded-full bg-[#fdecd5] border-2 border-purple-300 overflow-hidden flex items-center justify-center shadow-xs">
-              <span className="text-lg">{currentUser?.avatar || '🧕'}</span>
+              <span className="text-lg">{currentUser?.avatar || '🧭'}</span>
             </div>
           </div>
-
         </div>
       </header>
 
-      {/* ── Main Layout (Sidebar on Right, Content on Left in RTL) ── */}
+      {/* ── Main Layout ── */}
       <div className="flex-1 flex px-4 md:px-8 py-6 gap-6 max-w-[1550px] mx-auto w-full">
-        
-        {/* Main Content Area (Left) */}
+
         <main className="flex-1 min-w-0">
           {activeTab === 'home' && (
-            <CounselorHome onNavigate={navigate} counselorName={currentUser?.name || 'د. خولة بلعيد'} />
+            <GuidanceCounselorHome onNavigate={navigate} counselorName={currentUser?.name || 'أ. كمال طاهري'} />
+          )}
+          {activeTab === 'orientation-wishes' && (
+            <div className="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
+              <StudentList mode="counselor" />
+            </div>
+          )}
+          {activeTab === 'counseling-sessions' && (
+            <div className="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
+              <CounselorSessions />
+            </div>
           )}
           {activeTab === 'scales-bank' && (
             <div className="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
               <ResultAnalysis />
-            </div>
-          )}
-          {activeTab === 'beneficiaries' && (
-            <div className="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
-              <StudentList />
             </div>
           )}
           {activeTab === 'reports' && (
@@ -270,10 +261,10 @@ export default function CounselorDashboardPage() {
             <div className="bg-white rounded-3xl p-8 border border-purple-100 shadow-sm">
               <div className="flex items-center gap-3 pb-6 border-b border-gray-100">
                 <div className="w-14 h-14 rounded-full bg-purple-100 flex items-center justify-center text-2xl">
-                  {currentUser?.avatar || '🧕'}
+                  {currentUser?.avatar || '🧭'}
                 </div>
                 <div>
-                  <h3 className="text-xl font-black text-[#2e1d68]">{currentUser?.name}</h3>
+                  <h3 className="text-xl font-black text-[#2e1d68]">{currentUser?.name || 'أ. كمال طاهري'}</h3>
                   <p className="text-sm font-bold text-purple-600">{currentUser?.title} • {currentUser?.email}</p>
                 </div>
               </div>
@@ -281,7 +272,7 @@ export default function CounselorDashboardPage() {
                 <div className="p-4 rounded-2xl bg-purple-50/60 border border-purple-100 flex items-center justify-between">
                   <div>
                     <span className="block text-xs font-bold text-gray-500">القطاع والاعتماد</span>
-                    <span className="text-sm font-black text-emerald-700">مستشار نفسي معتمد - قطاع الصحة المدرسية والتربية ✓</span>
+                    <span className="text-sm font-black text-emerald-700">مستشار التوجيه والإرشاد المدرسي والمهني ✓</span>
                   </div>
                   <ShieldCheck className="text-emerald-600" />
                 </div>
@@ -294,20 +285,15 @@ export default function CounselorDashboardPage() {
               <CounselorProfile />
             </div>
           )}
-          {activeTab === 'sessions' && (
-            <div className="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
-              <CounselorSessions />
-            </div>
-          )}
           {activeTab === 'student-files' && (
             <div className="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
-              <StudentFilesView />
+              <StudentFilesView title="سجل رغبات التوجيه" beneficiaryLabel="التلميذ" />
             </div>
           )}
           {activeTab === 'remote-consult' && (
             <div className="bg-white rounded-3xl p-12 border border-purple-100 text-center shadow-sm">
-              <h3 className="text-xl font-bold text-[#2e1d68] mb-2">الاستشارات عن بعد</h3>
-              <p className="text-gray-500 font-bold">جلسات الدعم النفسي المدرسي عن بعد قيد التشغيل.</p>
+              <h3 className="text-xl font-bold text-[#2e1d68] mb-2">استشارات التوجيه عن بعد</h3>
+              <p className="text-gray-500 font-bold">جلسات التوجيه والإرشاد المهني عن بعد قيد التشغيل.</p>
               <button
                 onClick={() => setActiveTab('home')}
                 className="mt-6 bg-[#38266f] text-white px-6 py-2 rounded-full font-bold text-sm cursor-pointer"
@@ -318,7 +304,7 @@ export default function CounselorDashboardPage() {
           )}
         </main>
 
-        {/* Desktop Sidebar (Right) */}
+        {/* Desktop Sidebar */}
         <Sidebar />
 
         {/* Mobile Sidebar Overlay */}

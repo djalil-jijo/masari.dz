@@ -4,14 +4,45 @@ import React from 'react';
 import { BarChart3, Activity, Download, Share2, Filter } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-export default function ResultAnalysis() {
+export default function ResultAnalysis({
+  mode = 'counselor',
+}: {
+  mode?: 'specialist' | 'counselor' | 'school_specialist';
+}) {
   const [isShareModalOpen, setIsShareModalOpen] = React.useState(false);
+  const isSpecialist = mode === 'specialist';
+  const isSchoolSpecialist = mode === 'school_specialist';
+
+  const subtitle = isSpecialist
+    ? 'إحصائيات متقدمة حول نتائج المقاييس النفسية للمستفيدين'
+    : isSchoolSpecialist
+    ? 'إحصائيات متقدمة حول التقييمات النفسية للتلاميذ'
+    : 'إحصائيات متقدمة حول القدرات العقلية للتلاميذ';
+
+  const chartTitle = isSpecialist
+    ? 'مؤشر التحسن النفسي حسب الجلسات'
+    : isSchoolSpecialist
+    ? 'مؤشر التكيف النفسي حسب المرحلة'
+    : 'نضوج التفكير المهني حسب المرحلة';
+
+  const chartBars = isSpecialist
+    ? [
+        { label: "التقييم الأولي", value: 45, color: "bg-indigo-300" },
+        { label: "المتابعة الدورية", value: 65, color: "bg-indigo-500" },
+        { label: "التقييم الختامي", value: 88, color: "bg-primary-600" },
+      ]
+    : [
+        { label: "1 ثانوي", value: 45, color: "bg-indigo-300" },
+        { label: "2 ثانوي", value: 65, color: "bg-indigo-500" },
+        { label: "3 ثانوي", value: 88, color: "bg-primary-600" },
+      ];
+
   return (
     <div className="space-y-8 animate-fade-in">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-slate-900 ">تحليل وتفريغ النتائج</h2>
-          <p className="text-slate-500  text-sm">إحصائيات متقدمة حول القدرات العقلية للتلاميذ</p>
+          <p className="text-slate-500  text-sm">{subtitle}</p>
         </div>
         <div className="flex items-center gap-3">
           <button onClick={() => alert('تم بدء التصدير')} className="flex items-center gap-2 px-4 py-2.5 bg-primary-600 text-white rounded-xl font-bold text-xs shadow-lg shadow-primary-600/20 hover:bg-primary-700 transition-all">
@@ -32,16 +63,12 @@ export default function ResultAnalysis() {
             <div className="flex items-center justify-between mb-8">
               <h3 className="font-bold text-slate-900  flex items-center gap-2">
                 <BarChart3 className="text-indigo-600" size={18} />
-                نضوج التفكير المهني حسب المرحلة
+                {chartTitle}
               </h3>
               <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">معدل %</span>
             </div>
             <div className="h-48 flex items-end justify-between px-4 pb-4 gap-8">
-              {[
-                { label: "1 ثانوي", value: 45, color: "bg-indigo-300" },
-                { label: "2 ثانوي", value: 65, color: "bg-indigo-500" },
-                { label: "3 ثانوي", value: 88, color: "bg-primary-600" },
-              ].map((bar) => (
+              {chartBars.map((bar) => (
                 <div key={bar.label} className="flex-1 flex flex-col items-center gap-4">
                   <div className="text-xs font-bold text-slate-500">{bar.value}%</div>
                   <motion.div
@@ -79,7 +106,7 @@ export default function ResultAnalysis() {
             <p className="text-sm text-slate-600 mb-6 font-medium">اختر صلاحيات العرض للأشخاص الذين تشارك معهم التقرير.</p>
             <div className="space-y-3 mb-6">
               <button className="w-full p-3 bg-slate-50 border border-slate-100 rounded-xl text-slate-700 font-bold hover:border-primary-300 transition-all text-sm">
-                مع إدارة المدرسة الموثقة
+                {isSpecialist ? 'مع المستفيد أو الفريق الطبي' : 'مع إدارة المدرسة الموثقة'}
               </button>
               <button className="w-full p-3 bg-slate-50 border border-slate-100 rounded-xl text-slate-700 font-bold hover:border-primary-300 transition-all text-sm">
                 عبر رابط عام (قراءة فقط)

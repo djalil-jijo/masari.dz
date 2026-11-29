@@ -38,6 +38,7 @@ type StudentTab =
   | 'settings'
   | 'profile'
   | 'results'
+  | 'psychological'
   | 'strengths'
   | 'analytics'
   | 'recommendations'
@@ -108,8 +109,10 @@ export default function StudentDashboard() {
   };
 
   const navigate = (tab: string) => {
-    if (tab === 'psychological' || tab === 'professional') {
+    if (tab === 'professional') {
       setActiveTab('results');
+    } else if (tab === 'psychological') {
+      setActiveTab('psychological');
     } else {
       setActiveTab(tab as StudentTab);
     }
@@ -272,8 +275,15 @@ export default function StudentDashboard() {
             <div className="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
               <TestResults
                 userHolland={userHolland}
-                userAbilities={userAbilities}
-                userPersonality={userPersonality}
+                mode="professional"
+              />
+            </div>
+          )}
+          {activeTab === 'psychological' && (
+            <div className="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
+              <TestResults
+                userHolland={userHolland}
+                mode="psychological"
               />
             </div>
           )}

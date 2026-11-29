@@ -81,18 +81,18 @@ export const generateMockUsers = (count: number = 100): UserData[] => {
       gradeOrLevel: 'ماستر 2 - علم النفس العيادي والقياس النفسي',
       avatar: '👧',
     },
-    // 4. مستشار التوجيه والصحة المدرسية
+    // 4. مستشار التوجيه والإرشاد المدرسي والمهني
     {
       id: '4',
-      name: 'د. خولة بلعيد',
+      name: 'أ. كمال طاهري',
       email: 'counselor@masari.com',
       role: 'COUNSELOR',
       status: 'ACTIVE',
       joinDate: '2022-09-01',
       school: 'ثانوية الرياضيات الوطنية بالقبة',
-      title: 'أخصائية نفسية صحة مدرسية',
+      title: 'مستشار التوجيه والإرشاد المدرسي والمهني',
       userCategory: 'COUNSELOR',
-      avatar: '🧕',
+      avatar: '🧭',
     },
     // 5. أخصائي نفسي في القطاع الخاص
     {
@@ -106,7 +106,7 @@ export const generateMockUsers = (count: number = 100): UserData[] => {
       userCategory: 'PROFESSIONAL',
       avatar: '🧕',
     },
-    // 6. أخصائي نفسي مدرسي
+    // 6. أخصائي نفسي مدرسي (الصحة المدرسية)
     {
       id: '6',
       name: 'د. خولة بلعيد',
@@ -114,8 +114,8 @@ export const generateMockUsers = (count: number = 100): UserData[] => {
       role: 'SCHOOL_SPECIALIST',
       status: 'ACTIVE',
       joinDate: '2024-09-01',
-      school: 'ثانوية الرياضيات الوطنية بالقبة',
-      title: 'أخصائية نفسية مدرسية',
+      school: 'وحدة الكشف والمتابعة (UDS) - ثانوية الرياضيات بالقبة',
+      title: 'أخصائية نفسية في الصحة المدرسية',
       userCategory: 'SCHOOL_SPECIALIST',
       avatar: '🧠',
     },
