@@ -1,13 +1,16 @@
 'use client';
 
-import React from 'react';
-import { Brain, Briefcase, BookOpen, ChevronLeft } from 'lucide-react';
+import React, { useState } from 'react';
+import { Brain, Briefcase, BookOpen, ChevronLeft, Lock, Upload, CheckCircle2, X } from 'lucide-react';
 
 interface StudentHomeProps {
   onNavigate: (tab: string) => void;
 }
 
 export default function StudentHome({ onNavigate }: StudentHomeProps) {
+  const [isAccessModalOpen, setIsAccessModalOpen] = useState(false);
+  const [requestSubmitted, setRequestSubmitted] = useState(false);
+  const [selectedFileName, setSelectedFileName] = useState('');
   return (
     <div className="flex flex-col gap-5 p-4 md:p-6 w-full max-w-7xl mx-auto" dir="rtl">
 
@@ -202,6 +205,36 @@ export default function StudentHome({ onNavigate }: StudentHomeProps) {
 
       </div>
 
+      {/* ── 2.5. Original Scale Access Notice (الوصول إلى المقياس الأصلي) ── */}
+      <div className="rounded-3xl bg-white border border-purple-200/70 p-6 sm:p-7 shadow-sm space-y-4">
+        <div className="flex items-center gap-2.5">
+          <span className="text-xl" aria-hidden="true">🔒</span>
+          <h3 className="text-xl sm:text-2xl font-black text-[#4d2491]">
+            الوصول إلى المقياس الأصلي
+          </h3>
+        </div>
+
+        <p className="text-slate-800 text-sm sm:text-base font-bold leading-relaxed">
+          المقياس متاح للاطلاع والدراسة فقط. إذا كنت بحاجة إلى استخدام المقياس الأصلي لأغراض البحث العلمي أو إعداد مذكرة التخرج، يمكنك تقديم طلب للحصول على إذن الوصول.
+        </p>
+
+        <div className="rounded-2xl bg-[#f4effe] border border-purple-200/70 p-4 sm:p-5">
+          <p className="text-[#5c2aab] text-xs sm:text-sm font-bold leading-relaxed">
+            يرجى إرفاق وثيقة من الجامعة تثبت الحاجة إلى المقياس ضمن بحثك العلمي، مثل طلب رسمي من الأستاذ المشرف أو وثيقة تثبت ارتباط المقياس بموضوع مذكرتك.
+          </p>
+        </div>
+
+        <button
+          onClick={() => {
+            setRequestSubmitted(false);
+            setIsAccessModalOpen(true);
+          }}
+          className="w-full py-3.5 rounded-full bg-[#047857] hover:bg-[#065f46] text-white font-black text-sm sm:text-base shadow-md hover:shadow-lg transition-all active:scale-[0.99] cursor-pointer"
+        >
+          طلب الوصول إلى المقياس
+        </button>
+      </div>
+
       {/* ── 3. Bottom Info Bar (معلومات مفيدة) ── */}
       <div className="relative overflow-hidden rounded-3xl bg-[#f6f2fe] border border-purple-200/50 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
         
@@ -242,6 +275,83 @@ export default function StudentHome({ onNavigate }: StudentHomeProps) {
           Masari.dz © 2026
         </div>
       </footer>
+
+      {isAccessModalOpen && (
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4" dir="rtl">
+          <div className="bg-white w-full max-w-md rounded-3xl border border-purple-100 shadow-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+              <div className="flex items-center gap-2">
+                <Lock className="w-5 h-5 text-[#4d2491]" />
+                <h4 className="text-lg font-black text-[#2e1d68]">طلب الوصول إلى المقياس الأصلي</h4>
+              </div>
+              <button
+                onClick={() => setIsAccessModalOpen(false)}
+                className="text-gray-400 hover:text-gray-600 cursor-pointer"
+                aria-label="إغلاق"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {requestSubmitted ? (
+              <div className="py-6 text-center space-y-3">
+                <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
+                <p className="text-base font-black text-[#2e1d68]">تم إرسال طلبك بنجاح</p>
+                <p className="text-xs font-bold text-gray-600">
+                  سيتم مراجعة الوثيقة المرفقة من طرف الإدارة الأكاديمية والرد عليك قريباً.
+                </p>
+                <button
+                  onClick={() => setIsAccessModalOpen(false)}
+                  className="mt-2 px-6 py-2.5 rounded-full bg-[#38266f] text-white text-xs font-bold cursor-pointer"
+                >
+                  حسناً
+                </button>
+              </div>
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setRequestSubmitted(true);
+                }}
+                className="space-y-4"
+              >
+                <p className="text-xs font-bold text-gray-600 leading-relaxed">
+                  يرجى إرفاق طلب رسمي من الأستاذ المشرف أو وثيقة من الجامعة تثبت ارتباط المقياس بموضوع مذكرتك أو بحثك العلمي.
+                </p>
+
+                <label className="flex flex-col items-center justify-center gap-2 p-5 rounded-2xl border-2 border-dashed border-purple-200 bg-purple-50/40 hover:bg-purple-50 cursor-pointer transition-colors">
+                  <Upload className="w-6 h-6 text-purple-700" />
+                  <span className="text-xs font-black text-[#2e1d68]">
+                    {selectedFileName || 'اضغط لاختيار الوثيقة (PDF أو صورة)'}
+                  </span>
+                  <input
+                    type="file"
+                    accept=".pdf,image/*"
+                    className="hidden"
+                    onChange={(e) => setSelectedFileName(e.target.files?.[0]?.name || '')}
+                  />
+                </label>
+
+                <div className="flex items-center gap-3 pt-2">
+                  <button
+                    type="submit"
+                    className="flex-1 py-2.5 rounded-full bg-[#047857] hover:bg-[#065f46] text-white font-black text-xs sm:text-sm cursor-pointer"
+                  >
+                    إرسال الطلب
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsAccessModalOpen(false)}
+                    className="px-5 py-2.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs sm:text-sm cursor-pointer"
+                  >
+                    إلغاء
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
 
     </div>
   );
