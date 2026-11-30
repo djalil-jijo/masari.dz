@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import ScreenProtection from "@/components/security/ScreenProtection";
 
 export const metadata: Metadata = {
   title: "منصة مساري | مقاييس . دعم . توجيه أفضل",
@@ -21,7 +22,9 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-arabic min-h-full flex flex-col">{children}</body>
+      <body className="font-arabic min-h-full flex flex-col">
+        <ScreenProtection>{children}</ScreenProtection>
+      </body>
     </html>
   );
 }
