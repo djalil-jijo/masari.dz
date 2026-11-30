@@ -10,21 +10,8 @@ export default function ScreenProtection({
 }) {
   const [isObscured, setIsObscured] = useState(false);
   const [warningText, setWarningText] = useState<string | null>(null);
-  const [watermarkLabel, setWatermarkLabel] = useState("Masari.dz • محتوى محمي");
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem("currentUser");
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed?.email || parsed?.name) {
-          setWatermarkLabel(`Masari.dz • ${parsed.name || ""} (${parsed.email || ""})`);
-        }
-      }
-    } catch {
-      // Ignore storage errors
-    }
-
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
     const triggerTemporaryLock = (message: string, durationMs = 3000) => {
@@ -161,23 +148,6 @@ export default function ScreenProtection({
       {/* Main App Content */}
       <div className={isObscured ? "blur-2xl opacity-10 pointer-events-none select-none transition-all duration-150" : "transition-all duration-150"}>
         {children}
-      </div>
-
-      {/* Dynamic Deterrent Watermark */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-40 overflow-hidden select-none opacity-[0.04]"
-      >
-        <div className="grid grid-cols-3 gap-16 -rotate-24 scale-125 py-12">
-          {Array.from({ length: 12 }).map((_, idx) => (
-            <div
-              key={idx}
-              className="text-xs sm:text-sm font-black text-[#2e1d68] whitespace-nowrap text-center"
-            >
-              {watermarkLabel}
-            </div>
-          ))}
-        </div>
       </div>
 
       {/* Privacy Curtain Overlay */}
