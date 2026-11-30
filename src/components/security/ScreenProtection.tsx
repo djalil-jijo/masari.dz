@@ -124,6 +124,14 @@ export default function ScreenProtection({
       }
     };
 
+    // Block browser Screen Capture API (getDisplayMedia)
+    if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+      navigator.mediaDevices.getDisplayMedia = async () => {
+        triggerTemporaryLock("تسجيل أو مشاركة الشاشة غير مسموح به داخل المنصة.");
+        throw new DOMException("Screen capture is disabled on this platform.", "NotAllowedError");
+      };
+    }
+
     window.addEventListener("keydown", handleKeyDown, true);
     window.addEventListener("keyup", handleKeyUp, true);
     window.addEventListener("blur", handleWindowBlur);
